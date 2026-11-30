@@ -1,0 +1,49 @@
+
+Detector: timestamp
+MilestoneEscrow.createAgreement(address,address,uint256[],uint256[]) (contracts/MilestoneEscrow.sol#77-102) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deadlines[i] <= previousDeadline (contracts/MilestoneEscrow.sol#89)
+MilestoneEscrow.acceptAgreement(uint256) (contracts/MilestoneEscrow.sol#105-112) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= a.acceptanceDeadline (contracts/MilestoneEscrow.sol#109)
+MilestoneEscrow.expireUnaccepted(uint256) (contracts/MilestoneEscrow.sol#115-122) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < a.acceptanceDeadline (contracts/MilestoneEscrow.sol#118)
+MilestoneEscrow.submitEvidence(uint256,uint256,bytes32) (contracts/MilestoneEscrow.sol#125-136) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= m.submissionDeadline (contracts/MilestoneEscrow.sol#131)
+MilestoneEscrow.approve(uint256,uint256) (contracts/MilestoneEscrow.sol#139-146) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= m.reviewDeadline (contracts/MilestoneEscrow.sol#144)
+MilestoneEscrow.dispute(uint256,uint256) (contracts/MilestoneEscrow.sol#149-158) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= m.reviewDeadline (contracts/MilestoneEscrow.sol#154)
+MilestoneEscrow.resolveDispute(uint256,uint256,uint256) (contracts/MilestoneEscrow.sol#161-169) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= m.arbitrationDeadline (contracts/MilestoneEscrow.sol#166)
+MilestoneEscrow.settleTimeout(uint256,uint256) (contracts/MilestoneEscrow.sol#172-187) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < m.submissionDeadline (contracts/MilestoneEscrow.sol#176)
+	- block.timestamp < m.reviewDeadline (contracts/MilestoneEscrow.sol#179)
+	- block.timestamp < m.arbitrationDeadline (contracts/MilestoneEscrow.sol#182)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: costly-loop
+MilestoneEscrow._settle(uint256,uint256,MilestoneEscrow.Agreement,MilestoneEscrow.Milestone,uint256,MilestoneEscrow.SettlementReason) (contracts/MilestoneEscrow.sol#230-246) has costly operations inside a loop:
+	- totalEscrow -= m.amount (contracts/MilestoneEscrow.sol#237)
+	Calls stack containing the loop:
+		MilestoneEscrow.expireUnaccepted(uint256)
+MilestoneEscrow._settle(uint256,uint256,MilestoneEscrow.Agreement,MilestoneEscrow.Milestone,uint256,MilestoneEscrow.SettlementReason) (contracts/MilestoneEscrow.sol#230-246) has costly operations inside a loop:
+	- totalCredits += m.amount (contracts/MilestoneEscrow.sol#238)
+	Calls stack containing the loop:
+		MilestoneEscrow.expireUnaccepted(uint256)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+
+Detector: low-level-calls
+Low level call in MilestoneEscrow.withdraw(address) (contracts/MilestoneEscrow.sol#190-199):
+	- (success,None) = recipient.call{value: amount}() (contracts/MilestoneEscrow.sol#197)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+contracts/MilestoneEscrow.sol analyzed (1 contracts with 102 detectors), 11 result(s) found
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'/tmp/csit5760-solc-0.8.30 --version' running
+'/tmp/csit5760-solc-0.8.30 contracts/MilestoneEscrow.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version shanghai --allow-paths .,./contracts' running

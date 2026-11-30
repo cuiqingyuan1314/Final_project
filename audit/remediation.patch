@@ -1,0 +1,46 @@
+--- contracts/MilestoneEscrow.sol.before
++++ contracts/MilestoneEscrow.sol
+@@ -65,6 +65,13 @@
+     event AgreementClosed(uint256 indexed agreementId);
+     event Withdrawal(address indexed account, address indexed recipient, uint256 amount);
+ 
++    modifier nonReentrant() {
++        if (withdrawing) revert ReentrantCall();
++        withdrawing = true;
++        _;
++        withdrawing = false;
++    }
++
+     /// @notice Create an agreement and deposit the exact sum of its milestone amounts.
+     /// @param deadlines Strictly increasing submission deadlines, after the acceptance window.
+     function createAgreement(address freelancer, address arbitrator, uint256[] calldata amounts,
+@@ -76,7 +83,7 @@
+         if (count == 0 || count > MAX_MILESTONES || count != deadlines.length) revert InvalidMilestones();
+         uint256 acceptanceDeadline = block.timestamp + ACCEPTANCE_PERIOD;
+         uint256 previousDeadline = acceptanceDeadline;
+-        uint256 budget;
++        uint256 budget = 0;
+         for (uint256 i; i < count; ++i) {
+             if (amounts[i] == 0) revert InvalidAmount();
+             if (deadlines[i] <= previousDeadline) revert InvalidDeadline();
+@@ -180,18 +187,15 @@
+     }
+ 
+     /// @notice Withdraw the caller's entire credit to a nonzero recipient of their choice.
+-    function withdraw(address payable recipient) external {
+-        if (withdrawing) revert ReentrantCall();
++    function withdraw(address payable recipient) external nonReentrant {
+         if (recipient == address(0)) revert InvalidAddress();
+         uint256 amount = credits[msg.sender];
+         if (amount == 0) revert NoCredit();
+-        withdrawing = true;
+         credits[msg.sender] = 0;
+         totalCredits -= amount;
++        emit Withdrawal(msg.sender, recipient, amount);
+         (bool success,) = recipient.call{value: amount}("");
+         if (!success) revert TransferFailed();
+-        withdrawing = false;
+-        emit Withdrawal(msg.sender, recipient, amount);
+     }
+ 
+     function getAgreement(uint256 id) external view returns (Agreement memory) {
