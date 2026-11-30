@@ -1,0 +1,38 @@
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_linux_x64_137.node'
+Require stack:
+- ./node_modules/.pnpm/@trufflesuite+uws-js-unofficial@20.30.0-unofficial.0/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- ./node_modules/.pnpm/ganache@7.9.2/node_modules/ganache/dist/node/core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+createAgreement: 0x7c34aa2a73dfa9b9eeb9eb5cbb0e4a8a4e5c48379c478583caf820421583ceab (320532 gas)
+acceptAgreement: 0x21157de4b287a9d101843c2314201b1053e2b898fb7a1e3c9ab153dd6592321d (51516 gas)
+submitEvidence A: 0xd9d8d6f189332a1937bbf3017ff7c2a6645f6efe2ec9c9c39b12a586e1aa8576 (102157 gas)
+approve A: 0x5556ff75929e9b2c7026b9db943f8d8179e61ef0ae9151b37696411ba2d960fd (107650 gas)
+submitEvidence B: 0x909528af526df1dd9daa2893fe571c1d44f151a709ec7b4205eabf1320148de7 (102169 gas)
+dispute B: 0xe8c6c6d1979b54984f8ae19d45a1804bf87bad3430ece70d6e8e110d8288bfff (62074 gas)
+resolveDispute B 60/40: 0x2502cab8e2631c2c92bab47d687366fcac502aa7fc5ad252938a6437cb623621 (85380 gas)
+withdraw freelancer credit: 0x60461fd7688ae6dd0fb5ee1431424fd6352f54f92780a1d6d3f92b2c62e217e0 (50711 gas)
+withdraw client credit: 0x218048c8167c72c4bb3188e6ba1567504812abfd50fc4e0aa2cd40a9f2d63d85 (50711 gas)
+{
+  "agreementId": "1",
+  "budgetWei": "20000000000000",
+  "freelancerPaidWei": "16000000000000",
+  "clientRefundWei": "4000000000000",
+  "evidence": {
+    "milestoneA": {
+      "text": "Demo milestone A: homepage mockup v1",
+      "hash": "0x334f234c484569b04d6f6da03da3b52563dfc0f5ef0abd1a577e852a9059a57e"
+    },
+    "milestoneB": {
+      "text": "Demo milestone B: API specification v1",
+      "hash": "0x9205b76967f109a09ceed192ce65cb5d86046224b13d4e5186697f0714e0ee93"
+    }
+  },
+  "finalState": "Closed",
+  "totalEscrow": "0",
+  "totalCredits": "0",
+  "balanceWei": "0"
+}

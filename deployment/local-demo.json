@@ -1,0 +1,198 @@
+{
+  "network": "Ganache local",
+  "chainId": 1337,
+  "contract": "0x4e42C5D6c28FafC17e88f42Afe7A06020eeE434b",
+  "deployer": "0xf797bB32656935455337E657838a18c205D8d917",
+  "deploymentTransaction": "0x2ea89f012013273bb1fc956ec2ff5b09c078fecde43c31d2f4d10158bcccf733",
+  "deploymentBlock": 1,
+  "deploymentGas": "1362051",
+  "executedAt": "2026-11-29T00:16:52.855Z",
+  "transactions": [
+    {
+      "step": "createAgreement",
+      "hash": "0x7c34aa2a73dfa9b9eeb9eb5cbb0e4a8a4e5c48379c478583caf820421583ceab",
+      "block": 2,
+      "gasUsed": "320532",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "AgreementCreated",
+          "args": [
+            "1",
+            "0xf797bB32656935455337E657838a18c205D8d917",
+            "0x05b3A519438E1884a73DC2Ca0B5a22e857fB4EA9",
+            "0x6db62530bcE71269CD6680b79737D5b857b2d9F0",
+            "20000000000000",
+            "1796083200"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "acceptAgreement",
+      "hash": "0x21157de4b287a9d101843c2314201b1053e2b898fb7a1e3c9ab153dd6592321d",
+      "block": 3,
+      "gasUsed": "51516",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "AgreementAccepted",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "submitEvidence A",
+      "hash": "0xd9d8d6f189332a1937bbf3017ff7c2a6645f6efe2ec9c9c39b12a586e1aa8576",
+      "block": 4,
+      "gasUsed": "102157",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "EvidenceSubmitted",
+          "args": [
+            "1",
+            "0",
+            "0x334f234c484569b04d6f6da03da3b52563dfc0f5ef0abd1a577e852a9059a57e",
+            "1796169600"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "approve A",
+      "hash": "0x5556ff75929e9b2c7026b9db943f8d8179e61ef0ae9151b37696411ba2d960fd",
+      "block": 5,
+      "gasUsed": "107650",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "MilestoneSettled",
+          "args": [
+            "1",
+            "0",
+            "10000000000000",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "submitEvidence B",
+      "hash": "0x909528af526df1dd9daa2893fe571c1d44f151a709ec7b4205eabf1320148de7",
+      "block": 6,
+      "gasUsed": "102169",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "EvidenceSubmitted",
+          "args": [
+            "1",
+            "1",
+            "0x9205b76967f109a09ceed192ce65cb5d86046224b13d4e5186697f0714e0ee93",
+            "1796169600"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "dispute B",
+      "hash": "0xe8c6c6d1979b54984f8ae19d45a1804bf87bad3430ece70d6e8e110d8288bfff",
+      "block": 7,
+      "gasUsed": "62074",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "DisputeOpened",
+          "args": [
+            "1",
+            "1",
+            "1796515200"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "resolveDispute B 60/40",
+      "hash": "0x2502cab8e2631c2c92bab47d687366fcac502aa7fc5ad252938a6437cb623621",
+      "block": 8,
+      "gasUsed": "85380",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "MilestoneSettled",
+          "args": [
+            "1",
+            "1",
+            "6000000000000",
+            "4000000000000",
+            "4"
+          ]
+        },
+        {
+          "name": "AgreementClosed",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "withdraw freelancer credit",
+      "hash": "0x60461fd7688ae6dd0fb5ee1431424fd6352f54f92780a1d6d3f92b2c62e217e0",
+      "block": 9,
+      "gasUsed": "50711",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "Withdrawal",
+          "args": [
+            "0x05b3A519438E1884a73DC2Ca0B5a22e857fB4EA9",
+            "0x05b3A519438E1884a73DC2Ca0B5a22e857fB4EA9",
+            "16000000000000"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "withdraw client credit",
+      "hash": "0x218048c8167c72c4bb3188e6ba1567504812abfd50fc4e0aa2cd40a9f2d63d85",
+      "block": 10,
+      "gasUsed": "50711",
+      "timestamp": "2026-11-29T00:00:00.000Z",
+      "events": [
+        {
+          "name": "Withdrawal",
+          "args": [
+            "0xf797bB32656935455337E657838a18c205D8d917",
+            "0xf797bB32656935455337E657838a18c205D8d917",
+            "4000000000000"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "agreementId": "1",
+    "budgetWei": "20000000000000",
+    "freelancerPaidWei": "16000000000000",
+    "clientRefundWei": "4000000000000",
+    "evidence": {
+      "milestoneA": {
+        "text": "Demo milestone A: homepage mockup v1",
+        "hash": "0x334f234c484569b04d6f6da03da3b52563dfc0f5ef0abd1a577e852a9059a57e"
+      },
+      "milestoneB": {
+        "text": "Demo milestone B: API specification v1",
+        "hash": "0x9205b76967f109a09ceed192ce65cb5d86046224b13d4e5186697f0714e0ee93"
+      }
+    },
+    "finalState": "Closed",
+    "totalEscrow": "0",
+    "totalCredits": "0",
+    "balanceWei": "0"
+  }
+}

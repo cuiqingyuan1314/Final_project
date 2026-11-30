@@ -1,0 +1,232 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "contractName": "MilestoneEscrow",
+  "address": "0x1Df7dEDE6117086A5D6a7c01ABcAEB1e5bC78407",
+  "deployer": "0x542d4E3775aB342d8025dD7106C9c2B0a24556A1",
+  "roles": {
+    "client": "0x542d4E3775aB342d8025dD7106C9c2B0a24556A1",
+    "freelancer": "0x53508d585b493143999ED071f07baCd3f8194074",
+    "arbitrator": "0x4b581fEa7Fdd3Af9deb0e4AB857cAdF5EE51aFDb"
+  },
+  "deploymentTransaction": "0x9308f23b9e2cce6d9d8f8fc097c85c416759ba1185aa60a816e480f4f05cb7d0",
+  "deploymentBlock": 12232654,
+  "deploymentGas": "9517857",
+  "deployedAt": "2026-11-28T21:48:24.000Z",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "shanghai",
+  "constructorArguments": "0x",
+  "libraries": {},
+  "tool": "ethers 6.15.0 / Node v24.22.3",
+  "explorer": "https://sepolia.etherscan.io/address/0x1Df7dEDE6117086A5D6a7c01ABcAEB1e5bC78407#code",
+  "sourceKeccak256": "0x34a75e8e540e6e1326eb29af367a6bea902da3abcd2137e0b9f659badc517766",
+  "runtimeMatches": true,
+  "verificationStatus": "verified",
+  "transactions": [
+    {
+      "step": "fund freelancer",
+      "hash": "0xa93123c4e92f44073c822065cdcc0b60337040a8f45f5b6b006f772d43645e9c",
+      "block": 12232655,
+      "gasUsed": "204600"
+    },
+    {
+      "step": "fund arbitrator",
+      "hash": "0x485c508544d4121e1c0fa49ced2b3020eb1640751204b3f3b9ac7f5c0c9b3b32",
+      "block": 12232656,
+      "gasUsed": "204600"
+    },
+    {
+      "step": "createAgreement",
+      "hash": "0x1d439c15eeafcc82e9511d97cbeb2c19b46ee3b1cf1efd525285c21b3b109295",
+      "block": 12232658,
+      "gasUsed": "1382684",
+      "timestamp": "2026-11-28T21:49:24.000Z",
+      "events": [
+        {
+          "name": "AgreementCreated",
+          "args": [
+            "1",
+            "0x542d4E3775aB342d8025dD7106C9c2B0a24556A1",
+            "0x53508d585b493143999ED071f07baCd3f8194074",
+            "0x4b581fEa7Fdd3Af9deb0e4AB857cAdF5EE51aFDb",
+            "20000000000000",
+            "1796075364"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "acceptAgreement",
+      "hash": "0x6f0e68d9ecc0a68047b6bdd6bb40a08dcb4fc30ce4a8c78ccd8a319d4c3be1e5",
+      "block": 12232659,
+      "gasUsed": "133536",
+      "timestamp": "2026-11-28T21:49:36.000Z",
+      "events": [
+        {
+          "name": "AgreementAccepted",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "submitEvidence A",
+      "hash": "0x2032ffaa5f701b58dc865d30391d23904c7bb5f09d294dc5e43d0cf70b2afd66",
+      "block": 12232660,
+      "gasUsed": "360017",
+      "timestamp": "2026-11-28T21:49:48.000Z",
+      "events": [
+        {
+          "name": "EvidenceSubmitted",
+          "args": [
+            "1",
+            "0",
+            "0x334f234c484569b04d6f6da03da3b52563dfc0f5ef0abd1a577e852a9059a57e",
+            "1796161788"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "approve A",
+      "hash": "0x7600e5cfae1ab093d0d9cf966a00c6510d024e0b2fd18f05c665308798fe39ba",
+      "block": 12232661,
+      "gasUsed": "306490",
+      "timestamp": "2026-11-28T21:50:12.000Z",
+      "events": [
+        {
+          "name": "MilestoneSettled",
+          "args": [
+            "1",
+            "0",
+            "10000000000000",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "submitEvidence B",
+      "hash": "0xf5ca4e0806acee67f5b5c9d721cde7a7740b9ebff5c73bda94591e25ecdc7b97",
+      "block": 12232662,
+      "gasUsed": "360029",
+      "timestamp": "2026-11-28T21:50:24.000Z",
+      "events": [
+        {
+          "name": "EvidenceSubmitted",
+          "args": [
+            "1",
+            "1",
+            "0x9205b76967f109a09ceed192ce65cb5d86046224b13d4e5186697f0714e0ee93",
+            "1796161824"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "dispute B",
+      "hash": "0x2e842aba45dc6bcb79de7a6c6701a6f1e0cbae2517a65f67cb23e23a21a64efd",
+      "block": 12232663,
+      "gasUsed": "151194",
+      "timestamp": "2026-11-28T21:50:36.000Z",
+      "events": [
+        {
+          "name": "DisputeOpened",
+          "args": [
+            "1",
+            "1",
+            "1796507436"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "resolveDispute B 60/40",
+      "hash": "0xf0abd309a0909b268db25415258c69faa631771aa0b1b7ff08b11afb385f82aa",
+      "block": 12232664,
+      "gasUsed": "197352",
+      "timestamp": "2026-11-28T21:50:48.000Z",
+      "events": [
+        {
+          "name": "MilestoneSettled",
+          "args": [
+            "1",
+            "1",
+            "6000000000000",
+            "4000000000000",
+            "4"
+          ]
+        },
+        {
+          "name": "AgreementClosed",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "withdraw freelancer credit",
+      "hash": "0x3772d760f1be37a600e273ccc94fe4af62c4421288fff4034fb336a20d036ed1",
+      "block": 12232666,
+      "gasUsed": "51351",
+      "timestamp": "2026-11-28T21:51:24.000Z",
+      "events": [
+        {
+          "name": "Withdrawal",
+          "args": [
+            "0x53508d585b493143999ED071f07baCd3f8194074",
+            "0x53508d585b493143999ED071f07baCd3f8194074",
+            "16000000000000"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "withdraw client credit",
+      "hash": "0xdc993b207752b16da97164e267b54dc4e1a7cee1af92e6bafb99772977c2f4b7",
+      "block": 12232668,
+      "gasUsed": "51351",
+      "timestamp": "2026-11-28T21:51:48.000Z",
+      "events": [
+        {
+          "name": "Withdrawal",
+          "args": [
+            "0x542d4E3775aB342d8025dD7106C9c2B0a24556A1",
+            "0x542d4E3775aB342d8025dD7106C9c2B0a24556A1",
+            "4000000000000"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "agreementId": "1",
+    "budgetWei": "20000000000000",
+    "freelancerPaidWei": "16000000000000",
+    "clientRefundWei": "4000000000000",
+    "evidence": {
+      "milestoneA": {
+        "text": "Demo milestone A: homepage mockup v1",
+        "hash": "0x334f234c484569b04d6f6da03da3b52563dfc0f5ef0abd1a577e852a9059a57e"
+      },
+      "milestoneB": {
+        "text": "Demo milestone B: API specification v1",
+        "hash": "0x9205b76967f109a09ceed192ce65cb5d86046224b13d4e5186697f0714e0ee93"
+      }
+    },
+    "finalState": "Closed",
+    "totalEscrow": "0",
+    "totalCredits": "0",
+    "balanceWei": "0"
+  },
+  "verificationMatch": "Exact Match",
+  "verificationMethod": "Etherscan web interface, Solidity Standard JSON Input",
+  "verificationCheckedAt": "2026-11-29T15:58:59.305049+00:00"
+}
