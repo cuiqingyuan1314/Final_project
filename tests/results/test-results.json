@@ -1,0 +1,340 @@
+{
+  "executedAt": "2026-11-29T00:18:21.669Z",
+  "node": "v24.22.3",
+  "chainId": 1337,
+  "seed": 5760,
+  "total": 33,
+  "passed": 33,
+  "cases": [
+    {
+      "id": "T01",
+      "purpose": "Full funding and creation events",
+      "preconditions": "Fresh contract",
+      "steps": "Create budgets of 100 and 15 wei with one and five milestones",
+      "expected": "IDs 1 and 2; budgets and milestone counts match; AgreementCreated records roles and deposit",
+      "actual": "IDs 1 and 2; budgets and milestone counts match; AgreementCreated records roles and deposit",
+      "status": "PASS",
+      "durationMs": 1101
+    },
+    {
+      "id": "T02",
+      "purpose": "Role validation",
+      "preconditions": "Fresh contract",
+      "steps": "Try zero freelancer, zero arbitrator and each pair of equal roles",
+      "expected": "All five calls revert InvalidAddress; no agreement created",
+      "actual": "All five calls revert InvalidAddress; no agreement created",
+      "status": "PASS",
+      "durationMs": 261
+    },
+    {
+      "id": "T03",
+      "purpose": "Milestone and deposit validation",
+      "preconditions": "Fresh contract",
+      "steps": "Try 0/6 milestones, unequal array lengths, zero amount, underpayment and overpayment",
+      "expected": "InvalidMilestones or InvalidAmount; deposit remains zero",
+      "actual": "InvalidMilestones or InvalidAmount; deposit remains zero",
+      "status": "PASS",
+      "durationMs": 347
+    },
+    {
+      "id": "T04",
+      "purpose": "Deadline ordering",
+      "preconditions": "Fresh contract",
+      "steps": "Try first deadline at/before acceptance, equal/decreasing deadlines; create at acceptance plus one second",
+      "expected": "InvalidDeadline for invalid arrays; the minimum valid deadline succeeds",
+      "actual": "InvalidDeadline for invalid arrays; the minimum valid deadline succeeds",
+      "status": "PASS",
+      "durationMs": 801
+    },
+    {
+      "id": "T05",
+      "purpose": "Unknown identifiers",
+      "preconditions": "Fresh contract and one valid agreement",
+      "steps": "Query ID 0/1 before creation; query milestone 1/999 after creation; call state-changing functions with unknown IDs",
+      "expected": "InvalidAgreement and InvalidMilestone errors",
+      "actual": "InvalidAgreement and InvalidMilestone errors",
+      "status": "PASS",
+      "durationMs": 974
+    },
+    {
+      "id": "T06",
+      "purpose": "Acceptance authorization and duplicates",
+      "preconditions": "Awaiting agreement",
+      "steps": "Outsider accepts; freelancer accepts; freelancer accepts again; call unaccepted timeout",
+      "expected": "Unauthorized, then Active and AgreementAccepted, then InvalidState",
+      "actual": "Unauthorized, then Active and AgreementAccepted, then InvalidState",
+      "status": "PASS",
+      "durationMs": 1164
+    },
+    {
+      "id": "T07",
+      "purpose": "Unaccepted agreements block work",
+      "preconditions": "Awaiting agreement",
+      "steps": "Attempt submit, approve, dispute, resolve and milestone timeout",
+      "expected": "All calls revert InvalidState",
+      "actual": "All calls revert InvalidState",
+      "status": "PASS",
+      "durationMs": 695
+    },
+    {
+      "id": "T08a",
+      "purpose": "Acceptance deadline boundary",
+      "preconditions": "Awaiting five-milestone agreement",
+      "steps": "Set timestamp to acceptance deadline - 1 second; try acceptance and timeout",
+      "expected": "Acceptance succeeds; timeout reverts TooEarly",
+      "actual": "Acceptance succeeds; timeout reverts TooEarly",
+      "status": "PASS",
+      "durationMs": 683
+    },
+    {
+      "id": "T08b",
+      "purpose": "Acceptance deadline boundary",
+      "preconditions": "Awaiting five-milestone agreement",
+      "steps": "Set timestamp to acceptance deadline  second; try acceptance and timeout",
+      "expected": "Acceptance reverts DeadlinePassed; outsider timeout refunds 15 wei and closes all five milestones",
+      "actual": "Acceptance reverts DeadlinePassed; outsider timeout refunds 15 wei and closes all five milestones",
+      "status": "PASS",
+      "durationMs": 1021
+    },
+    {
+      "id": "T08c",
+      "purpose": "Acceptance deadline boundary",
+      "preconditions": "Awaiting five-milestone agreement",
+      "steps": "Set timestamp to acceptance deadline  + 1 second; try acceptance and timeout",
+      "expected": "Acceptance reverts DeadlinePassed; outsider timeout refunds 15 wei and closes all five milestones",
+      "actual": "Acceptance reverts DeadlinePassed; outsider timeout refunds 15 wei and closes all five milestones",
+      "status": "PASS",
+      "durationMs": 995
+    },
+    {
+      "id": "T09",
+      "purpose": "Evidence and state validation",
+      "preconditions": "Active agreement",
+      "steps": "Submit as outsider; submit zero hash; approve/dispute/resolve before submission; submit valid hash; submit again",
+      "expected": "Unauthorized, InvalidEvidence and InvalidState errors; evidence and three-day review recorded once",
+      "actual": "Unauthorized, InvalidEvidence and InvalidState errors; evidence and three-day review recorded once",
+      "status": "PASS",
+      "durationMs": 583
+    },
+    {
+      "id": "T10a",
+      "purpose": "Submission deadline boundary",
+      "preconditions": "Active funded milestone",
+      "steps": "Set timestamp to submission deadline offset -1; submit and timeout",
+      "expected": "Submission succeeds and timeout is TooEarly",
+      "actual": "Submission succeeds and timeout is TooEarly",
+      "status": "PASS",
+      "durationMs": 548
+    },
+    {
+      "id": "T10b",
+      "purpose": "Submission deadline boundary",
+      "preconditions": "Active funded milestone",
+      "steps": "Set timestamp to submission deadline offset 0; submit and timeout",
+      "expected": "Submission is DeadlinePassed; outsider timeout credits client 100 wei",
+      "actual": "Submission is DeadlinePassed; outsider timeout credits client 100 wei",
+      "status": "PASS",
+      "durationMs": 754
+    },
+    {
+      "id": "T10c",
+      "purpose": "Submission deadline boundary",
+      "preconditions": "Active funded milestone",
+      "steps": "Set timestamp to submission deadline offset 1; submit and timeout",
+      "expected": "Submission is DeadlinePassed; outsider timeout credits client 100 wei",
+      "actual": "Submission is DeadlinePassed; outsider timeout credits client 100 wei",
+      "status": "PASS",
+      "durationMs": 614
+    },
+    {
+      "id": "T11",
+      "purpose": "Approval and repeated settlement",
+      "preconditions": "Submitted milestone",
+      "steps": "Try outsider approval/dispute; client approves; retry all settlement and work functions",
+      "expected": "Only client succeeds; worker credit 100; MilestoneSettled and AgreementClosed; repeated calls InvalidState",
+      "actual": "Only client succeeds; worker credit 100; MilestoneSettled and AgreementClosed; repeated calls InvalidState",
+      "status": "PASS",
+      "durationMs": 773
+    },
+    {
+      "id": "T12a",
+      "purpose": "Review deadline boundary",
+      "preconditions": "Two submitted milestones",
+      "steps": "At review deadline offset -1, attempt approval, dispute and timeout",
+      "expected": "Approval and dispute succeed on separate milestones; timeout is TooEarly",
+      "actual": "Approval and dispute succeed on separate milestones; timeout is TooEarly",
+      "status": "PASS",
+      "durationMs": 870
+    },
+    {
+      "id": "T12b",
+      "purpose": "Review deadline boundary",
+      "preconditions": "Two submitted milestones",
+      "steps": "At review deadline offset 0, attempt approval, dispute and timeout",
+      "expected": "Approval and dispute are DeadlinePassed; timeout credits worker 200 wei",
+      "actual": "Approval and dispute are DeadlinePassed; timeout credits worker 200 wei",
+      "status": "PASS",
+      "durationMs": 874
+    },
+    {
+      "id": "T12c",
+      "purpose": "Review deadline boundary",
+      "preconditions": "Two submitted milestones",
+      "steps": "At review deadline offset 1, attempt approval, dispute and timeout",
+      "expected": "Approval and dispute are DeadlinePassed; timeout credits worker 200 wei",
+      "actual": "Approval and dispute are DeadlinePassed; timeout credits worker 200 wei",
+      "status": "PASS",
+      "durationMs": 779
+    },
+    {
+      "id": "T13",
+      "purpose": "Arbitration access, bounds and duplicate dispute",
+      "preconditions": "Submitted milestone",
+      "steps": "Open dispute; repeat dispute/approve; outsider resolves; arbitrator awards amount plus one; award 37",
+      "expected": "DisputeOpened; invalid state/role/amount rejected; worker 37 and client 63 wei",
+      "actual": "DisputeOpened; invalid state/role/amount rejected; worker 37 and client 63 wei",
+      "status": "PASS",
+      "durationMs": 605
+    },
+    {
+      "id": "T14a",
+      "purpose": "Arbitration endpoint awards",
+      "preconditions": "Disputed 100 wei milestone",
+      "steps": "Arbitrator awards 0 wei",
+      "expected": "Worker 0 wei; client 100 wei; agreement closes",
+      "actual": "Worker 0 wei; client 100 wei; agreement closes",
+      "status": "PASS",
+      "durationMs": 752
+    },
+    {
+      "id": "T14b",
+      "purpose": "Arbitration endpoint awards",
+      "preconditions": "Disputed 100 wei milestone",
+      "steps": "Arbitrator awards 100 wei",
+      "expected": "Worker 100 wei; client 0 wei; agreement closes",
+      "actual": "Worker 100 wei; client 0 wei; agreement closes",
+      "status": "PASS",
+      "durationMs": 685
+    },
+    {
+      "id": "T15a",
+      "purpose": "Arbitration deadline boundary",
+      "preconditions": "Disputed milestone",
+      "steps": "At arbitration deadline offset -1, try resolution and timeout",
+      "expected": "Resolution succeeds; timeout is TooEarly",
+      "actual": "Resolution succeeds; timeout is TooEarly",
+      "status": "PASS",
+      "durationMs": 640
+    },
+    {
+      "id": "T15b",
+      "purpose": "Arbitration deadline boundary",
+      "preconditions": "Disputed milestone",
+      "steps": "At arbitration deadline offset 0, try resolution and timeout",
+      "expected": "Resolution is DeadlinePassed; timeout splits 50/50 wei",
+      "actual": "Resolution is DeadlinePassed; timeout splits 50/50 wei",
+      "status": "PASS",
+      "durationMs": 708
+    },
+    {
+      "id": "T15c",
+      "purpose": "Arbitration deadline boundary",
+      "preconditions": "Disputed milestone",
+      "steps": "At arbitration deadline offset 1, try resolution and timeout",
+      "expected": "Resolution is DeadlinePassed; timeout splits 50/50 wei",
+      "actual": "Resolution is DeadlinePassed; timeout splits 50/50 wei",
+      "status": "PASS",
+      "durationMs": 632
+    },
+    {
+      "id": "T16",
+      "purpose": "Odd-wei timeout rounding",
+      "preconditions": "Two disputed milestones of 1 and 101 wei",
+      "steps": "Let both arbitration windows expire and settle",
+      "expected": "Worker receives 50 wei; client 52 wei; no dust remains locked",
+      "actual": "Worker receives 50 wei; client 52 wei; no dust remains locked",
+      "status": "PASS",
+      "durationMs": 937
+    },
+    {
+      "id": "T17",
+      "purpose": "Independent milestones and agreements",
+      "preconditions": "Two agreements with different clients and workers",
+      "steps": "Settle milestone 1 before 0; settle second agreement; attempt cross-agreement authorization; finish first",
+      "expected": "Balances and permissions stay separate; each agreement closes only after its final settlement",
+      "actual": "Balances and permissions stay separate; each agreement closes only after its final settlement",
+      "status": "PASS",
+      "durationMs": 1587
+    },
+    {
+      "id": "T18",
+      "purpose": "Withdrawal ownership, recipient and duplicates",
+      "preconditions": "Worker credit 100 wei",
+      "steps": "Outsider withdraws; worker uses zero recipient; worker sends to a fresh account; retry withdrawal",
+      "expected": "NoCredit and InvalidAddress errors; recipient gains exactly 100 wei; Withdrawal event; no double withdrawal",
+      "actual": "NoCredit and InvalidAddress errors; recipient gains exactly 100 wei; Withdrawal event; no double withdrawal",
+      "status": "PASS",
+      "durationMs": 617
+    },
+    {
+      "id": "T19",
+      "purpose": "Failed transfers restore credit",
+      "preconditions": "Worker credit and rejecting receiver",
+      "steps": "Send a real withdrawal transaction to rejecting contract, then retry to another recipient",
+      "expected": "Failed transaction status 0; credit and totalCredits unchanged; retry succeeds",
+      "actual": "Failed transaction status 0; credit and totalCredits unchanged; retry succeeds",
+      "status": "PASS",
+      "durationMs": 930
+    },
+    {
+      "id": "T20",
+      "purpose": "Receiver cannot block settlement",
+      "preconditions": "Contract freelancer rejects Ether",
+      "steps": "Contract accepts and submits; client approves; contract withdraws to a different recipient",
+      "expected": "Approval succeeds without sending Ether; contract credit is withdrawable to chosen recipient",
+      "actual": "Approval succeeds without sending Ether; contract credit is withdrawable to chosen recipient",
+      "status": "PASS",
+      "durationMs": 849
+    },
+    {
+      "id": "T21",
+      "purpose": "Reentrant withdrawal",
+      "preconditions": "Contract freelancer owns 100 wei credit",
+      "steps": "Receiver callback attempts withdraw during its own withdrawal",
+      "expected": "Callback attempted and rejected; outer withdrawal succeeds once; balance and credit become zero",
+      "actual": "Callback attempted and rejected; outer withdrawal succeeds once; balance and credit become zero",
+      "status": "PASS",
+      "durationMs": 1001
+    },
+    {
+      "id": "T22",
+      "purpose": "Forced Ether and surplus accounting",
+      "preconditions": "Active 100 wei escrow",
+      "steps": "Force 17 wei into contract; approve and withdraw the 100 wei budget",
+      "expected": "Unsolicited Ether creates no credit; liability accounting holds with 17 wei surplus",
+      "actual": "Unsolicited Ether creates no credit; liability accounting holds with 17 wei surplus",
+      "status": "PASS",
+      "durationMs": 1029
+    },
+    {
+      "id": "T23",
+      "purpose": "Model-based mixed settlement sequence",
+      "preconditions": "Eight agreements, one to five milestones each",
+      "steps": "Use fixed seed 5760 for amounts and settlement paths; compare each state and credit to independent model",
+      "expected": "Every transition conserves the modeled budget; final withdrawals leave zero liabilities and zero balance",
+      "actual": "Every transition conserves the modeled budget; final withdrawals leave zero liabilities and zero balance",
+      "status": "PASS",
+      "durationMs": 21649
+    },
+    {
+      "id": "T24",
+      "purpose": "Settlement during a withdrawal callback",
+      "preconditions": "Contract freelancer has credit and a second submitted milestone",
+      "steps": "Withdraw first credit while callback settles expired review on second milestone; withdraw new credit",
+      "expected": "First transfer pays 100 wei; new 200 wei credit survives; second withdrawal pays 200 wei; accounting balances",
+      "actual": "First transfer pays 100 wei; new 200 wei credit survives; second withdrawal pays 200 wei; accounting balances",
+      "status": "PASS",
+      "durationMs": 2139
+    }
+  ]
+}
