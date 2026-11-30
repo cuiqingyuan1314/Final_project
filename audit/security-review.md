@@ -1,6 +1,6 @@
 # Security review
 
-MilestoneEscrow.sol · 29 November 2026 · TANGYan · 21385001
+MilestoneEscrow.sol · 29 November 2026
 
 ## Scope and method
 
