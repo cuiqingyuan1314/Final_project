@@ -1,0 +1,50 @@
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_linux_x64_137.node'
+Require stack:
+- ./node_modules/.pnpm/@trufflesuite+uws-js-unofficial@20.30.0-unofficial.0/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- ./node_modules/.pnpm/ganache@7.9.2/node_modules/ganache/dist/node/core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ T01 Full funding and creation events (1615.371945ms)
+✔ T02 Role validation (331.907723ms)
+✔ T03 Milestone and deposit validation (449.234451ms)
+✔ T04 Deadline ordering (913.861493ms)
+✔ T05 Unknown identifiers (1160.44656ms)
+✔ T06 Acceptance authorization and duplicates (1453.946587ms)
+✔ T07 Unaccepted agreements block work (1039.063079ms)
+✔ T08a Acceptance deadline boundary (792.010919ms)
+✔ T08b Acceptance deadline boundary (1125.530953ms)
+✔ T08c Acceptance deadline boundary (1063.719031ms)
+✔ T09 Evidence and state validation (657.026541ms)
+✔ T10a Submission deadline boundary (619.089657ms)
+✔ T10b Submission deadline boundary (835.793394ms)
+✔ T10c Submission deadline boundary (684.748409ms)
+✔ T11 Approval and repeated settlement (917.753949ms)
+✔ T12a Review deadline boundary (928.971922ms)
+✔ T12b Review deadline boundary (989.851757ms)
+✔ T12c Review deadline boundary (1004.699806ms)
+✔ T13 Arbitration access, bounds and duplicate dispute (738.592603ms)
+✔ T14a Arbitration endpoint awards (803.693857ms)
+✔ T14b Arbitration endpoint awards (800.465497ms)
+✔ T15a Arbitration deadline boundary (697.80853ms)
+✔ T15b Arbitration deadline boundary (825.421094ms)
+✔ T15c Arbitration deadline boundary (700.881176ms)
+✔ T16 Odd-wei timeout rounding (1033.463671ms)
+✔ T17 Independent milestones and agreements (1663.665359ms)
+✔ T18 Withdrawal ownership, recipient and duplicates (680.811541ms)
+✔ T19 Failed transfers restore credit (1085.483858ms)
+✔ T20 Receiver cannot block settlement (919.18677ms)
+✔ T21 Reentrant withdrawal (1066.073084ms)
+✔ T22 Forced Ether and surplus accounting (1098.540315ms)
+✔ T23 Model-based mixed settlement sequence (21737.232804ms)
+✔ T24 Settlement during a withdrawal callback (2207.636781ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52658.661059
