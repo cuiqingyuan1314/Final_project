@@ -1,6 +1,6 @@
 # Milestone-Based Escrow for Freelance Services
 
-TANGYan · 21385001 · CSIT5760 Individual Project
+CSIT5760 Individual Project
 
 Fully funded Ether agreements with 1-5 milestones, client approval, arbitration, timeout settlement and pull withdrawals.
 
